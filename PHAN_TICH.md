@@ -2,7 +2,7 @@
 
 ## 1. Chạy tay valid_chars("@B") và valid_chars("A@")
 
-Mã hiện tại: `return code[0] in LETTERS + DIGITS or valid_chars(code[1:])`
+Mã hiện tại: return code[0] in LETTERS + DIGITS or valid_chars(code[1:])
 valid_chars("@B"):
 
 | Lời gọi | Chuỗi | Giá trị trả về                   |
@@ -39,18 +39,18 @@ Trường hợp cơ sở code = "" trả True là đúng chuỗi rỗng không c
 | 7       | "0"       | 0         | không đếm (sai), lời gọi 8 |
 | 8       | ""        | cơ sở     | 0                          |
 
-Sửa: kiểm tra `code[0] in DIGITS` (đủ "0123456789"). Khi đó ra 3.
+Sửa: kiểm tra code[0] in DIGITS (đủ "0123456789"). Khi đó ra 3.
 
 ## 4. Điều kiện độ dài; độ dài biên
 
-Mã hiện tại viết `len(code) > 6`, nên độ dài đúng 6 bị loại.
-Đề là "từ 6 đến 10, tính cả hai đầu" nên phải là `6 <= len(code) <= 10`.
+Mã hiện tại viết len(code) > 6 , nên độ dài đúng 6 bị loại.
+Đề là "từ 6 đến 10, tính cả hai đầu" nên phải là 6 <= len(code) <= 10 .
 Độ dài biên cần thử: 5 (loại), 6 (nhận), 10 (nhận), 11 (loại).
 
 ## 5. is_valid_code("") và thứ tự điều kiện
 
-Phép `and` dùng đánh giá ngắn mạch: `len("") > 6` hoặc `6 <= len("")` đã
-False nên các điều kiện sau, trong đó có `code[0]`, không được tính. Vì vậy
+Phép and dùng đánh giá ngắn mạch: len("") > 6 hoặc 6 <= len("") đã
+False nên các điều kiện sau, trong đó có code[0] , không được tính. Vì vậy
 không có IndexError.
 
 ## 6. Bảng thử
